@@ -505,7 +505,7 @@ class Main(QtWidgets.QMainWindow):
                        for n, a, b in zip(['소형', '대형', '이륜'], raw[:3], cum[:3]))
         self.box_off.setText(
             '<b>시험셋 전체 결과 (보고서)</b><br><span style="color:#4a5562">1,298프레임 · 반경 %d m · IoU 0.7 · LEVEL_1 · PV-RCNN++ best5</span>'
-            '<table width="100%%" cellspacing="4"><tr style="color:#4a5562"><td></td><td align="right">보정 없음</td><td align="right">11방향 누적</td></tr>'
+            '<table width="100%%" cellspacing="4"><tr style="color:#4a5562"><td></td><td align="right">보정 없음</td><td align="right">11방향 최적화</td></tr>'
             '%s<tr><td><b>mAP</b></td><td align="right"><b>%.1f</b></td><td align="right"><b style="color:#0b57b0">%.1f</b></td></tr></table>'
             % (rng, rows, raw[3], cum[3]))
 
