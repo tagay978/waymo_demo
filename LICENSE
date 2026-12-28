@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-This license covers only the code written for this demo:
-
-    demo_app.py, scoring.py, live_infer.py, tools/, run_demo.bat, setup_live_gpu.bat,
-    model/pvpp_demo.yaml, model/demo_infos.json
-
-It does NOT cover the bundled third-party code (model/pcdet/), the trained
-checkpoint (model/best5.pth) or the recorded video (video/). See THIRD_PARTY.md.
