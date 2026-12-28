@@ -1,0 +1,2 @@
+# keep files byte-for-byte; cmd needs CRLF in the .bat files
+* -text

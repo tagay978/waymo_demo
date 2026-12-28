@@ -1,0 +1,5 @@
+numpy>=2.0
+opencv-python
+PyQt5>=5.15
+pyqtgraph>=0.13
+matplotlib>=3.6

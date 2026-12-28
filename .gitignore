@@ -1,0 +1,9 @@
+# per-PC environments (rebuilt by the .bat files)
+gpu_env/
+.venv/
+__pycache__/
+*.pyc
+*.bak*
+
+# Waymo Open Dataset samples: not redistributed here, copy separately into data/
+data/
