@@ -20,7 +20,7 @@ call :tryenv "%USERPROFILE%\miniconda3\envs\data_env\python.exe"
 call :tryenv "%USERPROFILE%\anaconda3\envs\data_env\python.exe"
 call :tryenv "C:\ProgramData\miniconda3\envs\data_env\python.exe"
 if defined PY goto run
-if exist "%~dp0gpu_env\Scripts\python.exe" echo [INFO] gpu_env is broken or incomplete - run 실시간_환경설치.bat again for live mode.
+if exist "%~dp0gpu_env\Scripts\python.exe" echo [INFO] gpu_env is broken or incomplete - run setup_live_gpu.bat again for live mode.
 
 rem --- 2) private .venv: drop it if it was copied from another PC / is broken
 set "VPY=%~dp0.venv\Scripts\python.exe"

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Self test for live GPU inference: run the bundled model on a few demo frames and compare with the saved
-predictions (pred_pvpp_best5.pkl). Run by 실시간_환경설치.bat; exit code 0 = OK."""
+predictions (pred_pvpp_best5.pkl). Run by setup_live_gpu.bat; exit code 0 = OK."""
 import os, sys, json, pickle
 import numpy as np
 

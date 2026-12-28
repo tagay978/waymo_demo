@@ -530,9 +530,33 @@ def apply_theme(app):
                       'QTableWidget{gridline-color:%s}' % (UI['button'], UI['text'], UI['border'], UI['border']))
 
 
+def data_problem():
+    """Message to show when data/ is missing or empty, else None.
+
+    The Waymo Open Dataset samples are not redistributed in this repository, so a fresh clone has
+    no data/ folder and os.listdir(DATA) would raise FileNotFoundError before the window appears.
+    """
+    layout = ('  %s\\<10m|20m|30m>\\<segment>\\\n'
+              '      frames\\*.npz   cam\\*_<1..5>.jpg   calib.json   labels.json   pred_pvpp_best5.pkl'
+              % DATA)
+    tail = '\n\n구조와 준비 방법은 README.md의 "data/ 준비" 항목을 보십시오.'
+    if not os.path.isdir(DATA):
+        return ('데이터 폴더(data/)가 없습니다.\n\n'
+                'Waymo Open Dataset 샘플은 라이선스상 이 저장소에 함께 배포하지 않습니다.\n'
+                '아래 구조로 직접 넣어 주십시오.\n\n' + layout + tail)
+    if not [d for d in os.listdir(DATA) if d.endswith('m') and os.path.isdir(os.path.join(DATA, d))]:
+        return ('data/ 폴더에 거리별 하위 폴더가 없습니다.\n\n'
+                '10m, 20m, 30m 중 하나 이상이 있어야 합니다.\n\n' + layout + tail)
+    return None
+
+
 def main():
     app = QtWidgets.QApplication(sys.argv)
     apply_theme(app)
+    problem = data_problem()
+    if problem:
+        QtWidgets.QMessageBox.critical(None, '데이터를 찾을 수 없습니다', problem)
+        return
     w = Main(); w.show()
     if len(sys.argv) > 1 and sys.argv[1] == '--shot':     # automated screenshot: --shot <range> <seg_idx> <frame> <out.png> [state]
         rng, si, fr, out = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]), sys.argv[5]

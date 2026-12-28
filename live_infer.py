@@ -2,7 +2,7 @@
 """Live PV-RCNN++ inference with OpenPCDet (GPU). Same config/checkpoint/score threshold as the report result.
 
 Uses the self-contained bundle in model/ when present (pcdet package with prebuilt CUDA ops for sm_75/86/89,
-merged config, best5.pth), so it runs on another PC set up with 실시간_환경설치.bat. Falls back to C:/OpenPCDet.
+merged config, best5.pth), so it runs on another PC set up with setup_live_gpu.bat. Falls back to C:/OpenPCDet.
 """
 import os, sys, time, importlib
 import numpy as np
@@ -40,7 +40,7 @@ class LiveDetector:
             import spconv  # noqa: F401
         except ImportError as e:
             raise RuntimeError('실시간 추론 환경이 설치되지 않았습니다 (%s).\n'
-                               'GPU 노트북이면 실시간_환경설치.bat를 먼저 실행하세요. 아니면 저장된 결과로 시연하세요.' % e.name)
+                               'GPU 노트북이면 setup_live_gpu.bat를 먼저 실행하세요. 아니면 저장된 결과로 시연하세요.' % e.name)
         self.torch = torch
         if not torch.cuda.is_available():
             raise RuntimeError('CUDA GPU를 찾을 수 없습니다 (NVIDIA 드라이버 확인). 저장된 결과로 시연하세요.')

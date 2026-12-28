@@ -53,7 +53,7 @@ rem --- self test: CUDA + bundled model on demo frames
 "%GPY%" tools\live_selftest.py
 if errorlevel 1 ( echo [ERROR] self test failed - send the message above. & pause & exit /b 1 )
 echo.
-echo Done. Start the demo with 시연_실행.bat and choose live inference mode.
+echo Done. Start the demo with run_demo.bat and choose live inference mode.
 pause
 exit /b 0
 
